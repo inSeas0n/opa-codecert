@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "OpaCodeCert"
+  title: "OpaCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of Open Policy Agent v1.23.3"
+  version: "1.0.0"
+  repository: "https://github.com/inSeas0n/opa-codecert"
+  license: "MIT"
+  authors:
+    - name: "Jordan D. Endres"
+      orcid: "0009-0007-1081-324X"
+      website: "https://jordanendres.com"
+  description: >-
+    Machine-checked Pure-Init Lean 4.37.0 real-code formal verification of 7 historical
+    GitHub Security Advisories (H1-H7) freshly patched in open-policy-agent/opa v1.23.3
+    (commit 709b0ad609bf523d997db014361069a2e2ba56c2) plus 1 fail-closed default-deny
+    authorizer mutant (M1), paired with Phase-0 deterministic Z3 5.4.1 10/10 pre-lock,
+    160/160 live Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 8/8 isolated
+    TempDir CVE-reintroduction catches, and Palomar 7/7 multi-kernel + closure + QED_LEAF replay.
+classification:
+  domain: "software-verification"
+  subdomains:
+    - "policy-engines"
+    - "authorization-security"
+    - "partial-evaluation-soundness"
+  proof_assistant: "Lean 4"
+  lean_version: "4.37.0"
+  mathlib_used: false
+  pure_init: true
+sources:
+  - title: "Open Policy Agent (OPA) v1.23.3"
+    url: "https://github.com/open-policy-agent/opa/tree/v1.23.3"
+    type: "software"
+related_formalizations:
+  - name: "Palomar Multi-Kernel Formalization Convention (arXiv:2611.21749)"
+    url: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+automation:
+  lake_dir: "lean"
+  challenge_file: "lean/Challenge.lean"
+  comparator_file: "comparator.json"
+  build_command: "cd lean && lake build"
+  verification_command: "python -B scripts/verify_all.py --strict --check-sha256"
+  lean_pos_files: 37
+  lean_neg_files: 6
+  golden_vectors: 160
+status:
+  sorry_count: 0
+  axioms_allowed:
+    - "propext"
+  main_results:
+    - declaration: "OpaCodeCert.Proofs.h1_reduceFixed_isolates_shared_and_bob"
+      file: "lean/OpaCodeCert/Proofs/EvaluatorProofs.lean"
+      description: "H1 (GHSA-3286-9922-cjp3): Copy-on-write and interned empty-set guard isolate unrelated policies."
+    - declaration: "OpaCodeCert.Proofs.h2_optimizedEvalFixed_satisfies_spec"
+      file: "lean/OpaCodeCert/Proofs/CompilerProofs.lean"
+      description: "H2 (GHSA-9fg8-2894-vcxm): Partial-eval copy propagation retains outer definedness for negation-only bindings."
+    - declaration: "OpaCodeCert.Proofs.h3_compileTwoEntrypointsFixed_satisfies_spec"
+      file: "lean/OpaCodeCert/Proofs/CompilerProofs.lean"
+      description: "H3 (GHSA-23v7-jj5x-3vqm): Multi-entrypoint partial evaluation allocates collision-free negation support names."
+    - declaration: "OpaCodeCert.Proofs.h4_policyApiAllowFixed_satisfies_spec"
+      file: "lean/OpaCodeCert/Proofs/PolicyApiProofs.lean"
+      description: "H4 (GHSA-vr2q-gvqr-8546): Default Policy API longest-prefix matcher rejects system and system.* packages."
+    - declaration: "OpaCodeCert.Proofs.h5_arraySetSubsetFixed_satisfies_spec"
+      file: "lean/OpaCodeCert/Proofs/EvaluatorProofs.lean"
+      description: "H5 (GHSA-j899-53v3-qr3r): object.subset(array, set) matches distinct elements without repeat substitution."
+    - declaration: "OpaCodeCert.Proofs.h6_globIndexerEvalFixed_sound"
+      file: "lean/OpaCodeCert/Proofs/EvaluatorProofs.lean"
+      description: "H6 (GHSA-5g9p-48c5-fv9h): glob.match rule indexer splits values without backslash escaping."
+    - declaration: "OpaCodeCert.Proofs.h7_bucketInsertFixed_satisfies_spec"
+      file: "lean/OpaCodeCert/Proofs/EvaluatorProofs.lean"
+      description: "H7 (GHSA-3vxw-p2w9-mgrj): Repeated object-comprehension key overwrite preserves colliding hash-bucket siblings."
+    - declaration: "OpaCodeCert.Proofs.m1_authorizerDecisionFixed_satisfies_spec"
+      file: "lean/OpaCodeCert/Proofs/PolicyApiProofs.lean"
+      description: "M1 (MUTANT-DEFAULT-DENY-PARTIAL-EVAL): Basic authorizer fails closed on empty/undefined ResultSet."
+    - declaration: "OpaCodeCert.Proofs.opa_v1233_eight_pillar_crown"
+      file: "lean/OpaCodeCert/Proofs/CompositionProofs.lean"
+      description: "Crown 8-pillar composition theorem uniting H1..H7 and M1 with zero axioms."

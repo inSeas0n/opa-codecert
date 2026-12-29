@@ -1,0 +1,26 @@
+# OpaCodeCert (`v1.0.0`)
+
+> Pure-Init Lean 4.37.0 real-code formal verification of `open-policy-agent/opa v1.23.3` (`709b0ad609bf523d997db014361069a2e2ba56c2`, CNCF graduated policy engine).
+
+## Verified Metrics
+
+- **Lean 4.37.0:** `66` public project theorems (`66 []`, `0 [propext]`, `78` total w/ `12` private helpers, `37` positive `.lean` files), `0` Mathlib, `0` external Lake deps, `0 Classical.choice`, `0 Quot.sound`, `0 sorryAx`, `0 native_decide`.
+- **Palomar 7/7:** `5/5` kernels passed (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`), `37` pinned headlines (`lean/Challenge.lean`), `6/6` negative controls (`lean/neg/neg_*.lean`, `rc = 1`), Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled), Kernel #7 `PASS_KERNEL7_QED_LEAF` (`0` violations across `334` compiled constants).
+- **Phase-0 Z3 `5.4.1`:** `10/10 PROVED_UNSAT`, `10/10` anti-vacuity `SAT`, `48/48` (`100%`) single-guard ablation `SAT`, `0` AST `Implies`, deterministic `receipt_sha256`.
+- **Pure-Go C3/A Parity (`CGO_ENABLED=0`):** `160/160` exact Lean-vs-Go parity (`78` accept + `82` reject, `160` unique payloads, `20`/suite across `H1–H7` + `M1`), Pearson `r = 1.0`, `0` inline stubs, live tampered-vector control verified.
+- **Isolated CVE-Reintro:** `8/8 PASS_BUG_CAUGHT` (`0` silent/compile mirages, `live_repo_unchanged: true`, `0` Go `"unsafe"`/`"C"`/`//go:linkname`).
+- **Dual-TCB:** Tier-1 `SecuritySpec.lean` = `26 / 6,026 LOC` (`0.4315% <= 5.0%`); `rc` bridge `4,859 + 75 + 1,092 = 6,026` (`0` Lean delta, `0` residual).
+- **Audit & Studio:** `CLEAR_PUBLIC_PATCHED_UPSTREAM` (`11/11` checks, `0` live defects, `8` HF rows, `4` disjoint Harbor `1.3` seeds `S1–S4`, `8` Studio counterexamples in `artifacts/verified_counterexamples_for_studio.json`).
+
+## Key Surfaces
+
+- [README.md](README.md): Overview, 8-slot matrix, quickstart
+- [docs/REPORT.md](docs/REPORT.md): Verification report & theorem table
+- [docs/TRUSTED_BASE.md](docs/TRUSTED_BASE.md): Dual-TCB, `rc` bridge, assumptions
+- [SECURITY.md](SECURITY.md): Defensive posture & OPA security reporting
+- [formalization.yaml](formalization.yaml) & [comparator.json](comparator.json): Palomar `v0.4`
+- [harness/golden_vectors_parity_test.go](harness/golden_vectors_parity_test.go): Live Go driver
+
+## Attribution & Non-Affiliation
+
+Independent personal research by Jordan D. Endres (`ORCID 0009-0007-1081-324X`, `https://jordanendres.com`, MIT) with AI assistance from Antigravity. Zero affiliation with Open Policy Agent, Styra, CNCF, the Linux Foundation, or Google.

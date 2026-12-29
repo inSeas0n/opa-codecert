@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use OpaCodeCert in academic or security-engineering work, please cite it as below."
+type: software
+title: "OpaCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of Open Policy Agent v1.23.3"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/inSeas0n/opa-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 real-code formal verification of open-policy-agent/opa v1.23.3
+  (commit 709b0ad609bf523d997db014361069a2e2ba56c2) across 7 historical GitHub Security
+  Advisories (H1-H7) and 1 fail-closed default-deny authorizer mutant (M1), backed by
+  66 zero-axiom public project theorems (0 Classical.choice, 0 Quot.sound, 0 sorryAx),
+  Phase-0 Z3 5.4.1 10/10 pre-lock (48/48 ablation), 160/160 live Pure-Go (CGO_ENABLED=0)
+  parity vectors (Pearson r = 1.0), 8/8 isolated TempDir CVE-reintroduction catches,
+  Palomar 7/7 verification (5 kernels + #trusted_closure + QED_LEAF), and 0.4315% Tier-1
+  Dual-TCB (26 / 6,026 LOC).
+keywords:
+  - formal-verification
+  - lean4
+  - open-policy-agent
+  - rego
+  - authorization
+  - go
+  - palomar

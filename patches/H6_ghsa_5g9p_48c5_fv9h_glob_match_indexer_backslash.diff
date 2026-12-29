@@ -1,0 +1,17 @@
+--- a/v1/ast/index.go
++++ b/v1/ast/index.go
+@@ -2905,9 +2905,14 @@
+ // escapes nothing outside a pattern.
+ func splitString(s string, delim string) []string {
+ 	var last, curr int
++	var escaped bool
+ 	var result []string
+ 
+ 	for ; curr < len(s); curr++ {
++		if s[curr] == '\\' || escaped {
++			escaped = !escaped
++			continue
++		}
+ 		if strings.ContainsRune(delim, rune(s[curr])) {
+ 			result = append(result, s[last:curr])
+ 			last = curr + 1

@@ -1,0 +1,18 @@
+name = "OpaCodeCert"
+version = "1.0.0"
+defaultTargets = ["OpaCodeCert", "Challenge", "VerifyAxioms", "EmitGoldenVectors"]
+
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "OpaCodeCert"
+globs = ["OpaCodeCert", "OpaCodeCert.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "EmitGoldenVectors"

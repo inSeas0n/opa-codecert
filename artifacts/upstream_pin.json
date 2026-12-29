@@ -1,0 +1,29 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "project": "open-policy-agent/opa",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "license": "Apache-2.0",
+  "local_clone_path": "third_party/opa",
+  "hash_normalization": "lf-canonical-sha256",
+  "lf_canonical": true,
+  "pinned_file_count": 15,
+  "file_sha256": {
+    "go.mod": "c21d1a62c48db0c61d557d3be9905782ef974895f560c66fd213712fad03f82c",
+    "v1/ast/interning.go": "408cf7185dee632dc05fb8347e691e2c9097f17ce2a3387f0090d3fbdef0c527",
+    "v1/ast/term.go": "73c18351d23c0209afb1bb318262ea79134891d4dd31516af998c6fc7f06c40e",
+    "v1/ast/index.go": "028d58e5c1113acde6c219a44f9d57fdb90882c9eb5cef96b38ceff6304ab9ff",
+    "v1/topdown/eval.go": "3b307d8c04c6a42e3f04fb150b1b66172bbb1aa026f590bdede9b9c981f950b5",
+    "v1/topdown/copypropagation/copypropagation.go": "bfe92ade82b085799a53936e6613f2aef81de0690f99e04c4b7d15891b5ee19c",
+    "v1/topdown/subset.go": "434d14be631962040f715f780bacefcc71dcbc90b7b5d4aafd5d24d26f852456",
+    "v1/server/server.go": "8f46978c945d24b828e7f574aef7569a9f8bed1ed25067ad963981959d50dff2",
+    "v1/server/internal/policyapi/config.go": "5a5403d4542aeb033eab2d42593125301ad9748a365d09dbbe2f635593adf1c2",
+    "v1/server/internal/apis/apis.go": "61204ad6773357f4cd4a5fec934df1e50632589c43d419a2738a3ab1df8a1995",
+    "v1/server/authorizer/authorizer.go": "99683eef825b363b40856f18dc5e271a0f32b9ce6720f49e8a654fe6a475aa38",
+    "v1/compile/compile.go": "9b4d3d86abfc0e51cf7f810f825db829834d0a7067f04117241b36ea9e375f69",
+    "v1/config/config.go": "66400f1dcf134fe33c7931b65d686ea5bb71b8c87d25026a757981fb7968e821",
+    "internal/compile/multivalued.go": "267afcc8f5c328195b591b34fdee9b0c34cf4d42d0ab6ff67b0bde17f7819576",
+    "internal/compile/shapes.go": "e92b179858a69277f0a2cc88b48820d2c150c6ef5ddbe154d0b0add372222e20"
+  }
+}

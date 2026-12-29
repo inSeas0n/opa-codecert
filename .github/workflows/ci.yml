@@ -1,0 +1,85 @@
+name: OpaCodeCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      ELAN_NO_UPDATE: "1"
+      CUDA_VISIBLE_DEVICES: "-1"
+      CONNECTOME_DISABLE_LEDGER: "1"
+      PYTHONUTF8: "1"
+      CGO_ENABLED: "0"
+      GOWORK: "off"
+      GOMAXPROCS: "4"
+      NO_PROXY: "127.0.0.1,localhost"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify tracked SHA256SUMS
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Install elan and Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower and verify golden vectors + neg controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control unexpectedly passed: $f"
+              exit 1
+            fi
+          done
+
+      - name: Set up Go 1.27.4
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+          cache: false
+
+      - name: Clone read-only upstream OPA v1.23.3 pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v1.23.3 https://github.com/open-policy-agent/opa.git third_party/opa
+          test "$(git -C third_party/opa rev-parse HEAD)" = "709b0ad609bf523d997db014361069a2e2ba56c2"
+          (cd third_party/opa && go mod download)
+
+      - name: Run 160/160 Pure-Go parity and 8 live witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd harness
+          go test -mod=readonly -v -count=1 .
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run isolated TempDir CVE-reintro, trust audit, verify_all, pytest, and ruff
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/pin_upstream.py --verify
+          python3 -B scripts/audit_live_opa.py . --pretty
+          python3 -B scripts/trust_audit.py self-test --pretty
+          python3 -B scripts/trust_audit.py boundary . --pretty
+          python3 -B scripts/run_cve_reintro.py . --spec artifacts/cve_reintro_spec.json --skip-parity --pretty
+          python3 -B scripts/verify_all.py --strict --check-sha256
+          uv run --no-project --with pytest --with pyyaml --with z3-solver pytest tests/ -v -p no:cacheprovider
+          uv run --no-project --with ruff ruff check --no-cache scripts/ tests/

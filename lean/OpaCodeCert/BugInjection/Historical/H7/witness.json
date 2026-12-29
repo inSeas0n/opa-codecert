@@ -1,0 +1,18 @@
+{
+  "case_id": "H7",
+  "advisory_id": "GHSA-3vxw-p2w9-mgrj",
+  "ghsa_id": "GHSA-3vxw-p2w9-mgrj",
+  "category": "historical_cve",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "upstream_fix_commit": "88e6c4fd6c7684b3f0e9449913c6c55edd1f27d5",
+  "target_files": [
+    "v1/ast/term.go"
+  ],
+  "patch": "patches/H7_ghsa_3vxw_p2w9_mgrj_obj_comprehension_collision.diff",
+  "patch_sha256": "2127da39bb308e439ee21aada54752d05a4ff25797aaabde6712920901aa7d91",
+  "witness_token": "WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP",
+  "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H7/Disproof.lean",
+  "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H7.h7_reverted_violates_spec"
+}

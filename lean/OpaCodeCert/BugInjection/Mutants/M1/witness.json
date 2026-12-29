@@ -1,0 +1,18 @@
+{
+  "case_id": "M1",
+  "advisory_id": "MUTANT-DEFAULT-DENY-PARTIAL-EVAL",
+  "ghsa_id": null,
+  "category": "mutant",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "upstream_fix_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "target_files": [
+    "v1/server/authorizer/authorizer.go"
+  ],
+  "patch": "patches/M1_mutant_default_deny_authorizer_fail_open.diff",
+  "patch_sha256": "3775b55563980a4cfbb99fcfacfac1ae0e37dbf1e7ae54eaf96935d34feb8547",
+  "witness_token": "WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN",
+  "lean_file": "lean/OpaCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+  "lean_disproof_theorem": "OpaCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec"
+}

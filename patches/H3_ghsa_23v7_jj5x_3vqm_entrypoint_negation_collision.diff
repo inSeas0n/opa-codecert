@@ -1,0 +1,11 @@
+--- a/v1/topdown/eval.go
++++ b/v1/topdown/eval.go
+@@ -1080,7 +1080,7 @@
+ 	// skip names that earlier ones (compiled in, as with opa build -O) already use.
+ 	supportName := fmt.Sprintf("__not%d_%d_%d__", e.queryID, e.index, negationID)
+ 	term := ast.RefTerm(ast.DefaultRootDocument, e.saveNamespace, ast.StringTerm(supportName))
+-	for i := 1; e.compiler.RuleTree.Find(term.Value.(ast.Ref)) != nil; i++ {
++	for i := 1; false && e.compiler.RuleTree.Find(term.Value.(ast.Ref)) != nil; i++ {
+ 		supportName = fmt.Sprintf("__not%d_%d_%d_%d__", e.queryID, e.index, negationID, i)
+ 		term = ast.RefTerm(ast.DefaultRootDocument, e.saveNamespace, ast.StringTerm(supportName))
+ 	}

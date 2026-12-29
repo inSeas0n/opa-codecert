@@ -1,0 +1,29 @@
+--- a/v1/topdown/subset.go
++++ b/v1/topdown/subset.go
+@@ -198,22 +198,12 @@
+ // For the same rationale as setSubset(), we do not attempt
+ // to recurse into values.
+ func arraySetSubset(super *ast.Array, sub ast.Set) bool {
+-	if sub.Len() == 0 {
+-		return true
+-	}
+-
+-	if sub.Len() > super.Len() {
+-		return false
+-	}
+-
+-	// Collect the distinct matches, so that an element repeated in super
+-	// is only counted once.
+-	matched := ast.NewSetWithCapacity(sub.Len())
++	unmatched := sub.Len()
+ 	return super.Until(func(t *ast.Term) bool {
+ 		if sub.Contains(t) {
+-			matched.Add(t)
+-		}
+-		return matched.Len() == sub.Len()
++			unmatched--
++		}
++		return unmatched == 0
+ 	})
+ }
+ 

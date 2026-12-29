@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0.0",
+  "target_repo": "https://github.com/open-policy-agent/opa",
+  "target_version": "v1.23.3",
+  "target_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "docs",
+    "logo",
+    "e2e",
+    "misc",
+    "proposals",
+    "cases"
+  ],
+  "timeout_sec": 600,
+  "cases": [
+    {
+      "case_id": "H1",
+      "advisory_id": "GHSA-3286-9922-cjp3",
+      "ghsa_id": "GHSA-3286-9922-cjp3",
+      "category": "historical_cve",
+      "patch": "patches/H1_ghsa_3286_9922_cjp3_interned_empty_set_leak.diff",
+      "patch_sha256": "33dbacd19ed0a880290ff006e514b8fdb965bb34f4087a5616de5af5124d64c3",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/ast/term.go",
+        "v1/topdown/eval.go"
+      ],
+      "test_regex": "^TestWitnessH1_InternedEmptySetLeak$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH1_InternedEmptySetLeak$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H1_INTERNED_EMPTY_SET_LEAK",
+      "expected_tokens": [
+        "WITNESS_H1_INTERNED_EMPTY_SET_LEAK"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H1/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec"
+    },
+    {
+      "case_id": "H2",
+      "advisory_id": "GHSA-9fg8-2894-vcxm",
+      "ghsa_id": "GHSA-9fg8-2894-vcxm",
+      "category": "historical_cve",
+      "patch": "patches/H2_ghsa_9fg8_2894_vcxm_partial_eval_defined_check.diff",
+      "patch_sha256": "a04919107964ea5f5035dfc2401323d5b1783984ade278ed7d12a8c41e450e63",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/topdown/copypropagation/copypropagation.go"
+      ],
+      "test_regex": "^TestWitnessH2_PartialEvalDroppedDefinedCheck$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH2_PartialEvalDroppedDefinedCheck$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK",
+      "expected_tokens": [
+        "WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H2/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec"
+    },
+    {
+      "case_id": "H3",
+      "advisory_id": "GHSA-23v7-jj5x-3vqm",
+      "ghsa_id": "GHSA-23v7-jj5x-3vqm",
+      "category": "historical_cve",
+      "patch": "patches/H3_ghsa_23v7_jj5x_3vqm_entrypoint_negation_collision.diff",
+      "patch_sha256": "ffaa8e8fdb3c996ec74a3cb8d1e48b2adee99082873366773e67e58342218726",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/topdown/eval.go"
+      ],
+      "test_regex": "^TestWitnessH3_MultiEntrypointNegationCollision$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH3_MultiEntrypointNegationCollision$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION",
+      "expected_tokens": [
+        "WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H3/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec"
+    },
+    {
+      "case_id": "H4",
+      "advisory_id": "GHSA-vr2q-gvqr-8546",
+      "ghsa_id": "GHSA-vr2q-gvqr-8546",
+      "category": "historical_cve",
+      "patch": "patches/H4_ghsa_vr2q_gvqr_8546_policy_api_system_takeover.diff",
+      "patch_sha256": "13961b98d610b5ae834f15d9f47002fd6153fa4556ee96df31571b0e355f8f85",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/server/server.go"
+      ],
+      "test_regex": "^TestWitnessH4_PolicyApiSystemTakeover$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH4_PolicyApiSystemTakeover$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER",
+      "expected_tokens": [
+        "WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H4/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec"
+    },
+    {
+      "case_id": "H5",
+      "advisory_id": "GHSA-j899-53v3-qr3r",
+      "ghsa_id": "GHSA-j899-53v3-qr3r",
+      "category": "historical_cve",
+      "patch": "patches/H5_ghsa_j899_53v3_qr3r_object_subset_repeated_elem.diff",
+      "patch_sha256": "1ddffb8c1d29dd8517a4334ed2d2ca3f881dd595ccd22774c24da543a5a64a4f",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/topdown/subset.go"
+      ],
+      "test_regex": "^TestWitnessH5_ObjectSubsetRepeatedElement$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH5_ObjectSubsetRepeatedElement$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H5/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec"
+    },
+    {
+      "case_id": "H6",
+      "advisory_id": "GHSA-5g9p-48c5-fv9h",
+      "ghsa_id": "GHSA-5g9p-48c5-fv9h",
+      "category": "historical_cve",
+      "patch": "patches/H6_ghsa_5g9p_48c5_fv9h_glob_match_indexer_backslash.diff",
+      "patch_sha256": "e2b8c78a8e004dcc31b70836e4c033e88c27b5e03399a7b15ead1b10bb7a1c56",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/ast/index.go"
+      ],
+      "test_regex": "^TestWitnessH6_GlobMatchIndexerBackslashSkip$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH6_GlobMatchIndexerBackslashSkip$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP",
+      "expected_tokens": [
+        "WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H6/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H6.h6_reverted_violates_spec"
+    },
+    {
+      "case_id": "H7",
+      "advisory_id": "GHSA-3vxw-p2w9-mgrj",
+      "ghsa_id": "GHSA-3vxw-p2w9-mgrj",
+      "category": "historical_cve",
+      "patch": "patches/H7_ghsa_3vxw_p2w9_mgrj_obj_comprehension_collision.diff",
+      "patch_sha256": "2127da39bb308e439ee21aada54752d05a4ff25797aaabde6712920901aa7d91",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/ast/term.go"
+      ],
+      "test_regex": "^TestWitnessH7_ObjComprehensionCollisionKeyDrop$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessH7_ObjComprehensionCollisionKeyDrop$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP",
+      "expected_tokens": [
+        "WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H7/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H7.h7_reverted_violates_spec"
+    },
+    {
+      "case_id": "M1",
+      "advisory_id": "MUTANT-DEFAULT-DENY-PARTIAL-EVAL",
+      "ghsa_id": null,
+      "category": "mutant",
+      "patch": "patches/M1_mutant_default_deny_authorizer_fail_open.diff",
+      "patch_sha256": "3775b55563980a4cfbb99fcfacfac1ae0e37dbf1e7ae54eaf96935d34feb8547",
+      "patch_cwd": "third_party/opa",
+      "target_files": [
+        "v1/server/authorizer/authorizer.go"
+      ],
+      "test_regex": "^TestWitnessM1_AuthorizerUndefinedFailOpen$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitnessM1_AuthorizerUndefinedFailOpen$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN",
+      "expected_tokens": [
+        "WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN"
+      ],
+      "lean_file": "lean/OpaCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec"
+    }
+  ]
+}

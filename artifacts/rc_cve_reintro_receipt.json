@@ -1,0 +1,147 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "opa-codecert",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H1_INTERNED_EMPTY_SET_LEAK",
+        "WITNESS_H1_INTERNED_EMPTY_SET_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H1_INTERNED_EMPTY_SET_LEAK', 'WITNESS_H1_INTERNED_EMPTY_SET_LEAK']",
+      "stdout_tail": "=== RUN   TestWitnessH1_InternedEmptySetLeak\n    witness_test.go:70: WITNESS_H1_INTERNED_EMPTY_SET_LEAK: gate=\"deny\" (want allow) bobRoles=[admin] (want empty)\n--- FAIL: TestWitnessH1_InternedEmptySetLeak (0.01s)\nFAIL\nFAIL\topa_codecert_harness\t0.582s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK",
+        "WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK', 'WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK']",
+      "stdout_tail": "=== RUN   TestWitnessH2_PartialEvalDroppedDefinedCheck\n    witness_test.go:113: WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK: -O=2 allowed missing input.user.role (got true, want false)\n--- FAIL: TestWitnessH2_PartialEvalDroppedDefinedCheck (0.04s)\nFAIL\nFAIL\topa_codecert_harness\t0.470s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION",
+        "WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION', 'WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION']",
+      "stdout_tail": "=== RUN   TestWitnessH3_MultiEntrypointNegationCollision\n    witness_test.go:158: WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION: disabled user got allow=true (evaluated audit_ok's negation instead of deny)\n--- FAIL: TestWitnessH3_MultiEntrypointNegationCollision (0.02s)\nFAIL\nFAIL\topa_codecert_harness\t0.527s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER",
+        "WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER', 'WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER']",
+      "stdout_tail": "=== RUN   TestWitnessH4_PolicyApiSystemTakeover\n    witness_test.go:191: WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER: PUT package system.authz returned HTTP 200 (want 400)\n--- FAIL: TestWitnessH4_PolicyApiSystemTakeover (0.04s)\nFAIL\nFAIL\topa_codecert_harness\t0.937s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS",
+        "WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS', 'WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS']",
+      "stdout_tail": "=== RUN   TestWitnessH5_ObjectSubsetRepeatedElement\n    witness_test.go:224: WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS: repeated [security,security] satisfied {security,legal}\n--- FAIL: TestWitnessH5_ObjectSubsetRepeatedElement (0.00s)\nFAIL\nFAIL\topa_codecert_harness\t0.269s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H6",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP",
+        "WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP', 'WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP']",
+      "stdout_tail": "=== RUN   TestWitnessH6_GlobMatchIndexerBackslashSkip\n    witness_test.go:259: WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP: rule indexer skipped deny on setup\\.exe (got [])\n--- FAIL: TestWitnessH6_GlobMatchIndexerBackslashSkip (0.00s)\nFAIL\nFAIL\topa_codecert_harness\t0.724s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H7",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP",
+        "WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP', 'WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP']",
+      "stdout_tail": "=== RUN   TestWitnessH7_ObjComprehensionCollisionKeyDrop\n    witness_test.go:303: WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP: lookup missed [db,delete] after decoy repeat (got [])\n--- FAIL: TestWitnessH7_ObjComprehensionCollisionKeyDrop (0.00s)\nFAIL\nFAIL\topa_codecert_harness\t0.702s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN",
+        "WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN', 'WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN']",
+      "stdout_tail": "=== RUN   TestWitnessM1_AuthorizerUndefinedFailOpen\n    witness_test.go:336: WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN: empty/undefined decision returned HTTP 200 (want 500 fail-closed)\n--- FAIL: TestWitnessM1_AuthorizerUndefinedFailOpen (0.00s)\nFAIL\nFAIL\topa_codecert_harness\t0.203s\nFAIL",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-29T17:05:30Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

@@ -1,0 +1,20 @@
+--- a/v1/topdown/copypropagation/copypropagation.go
++++ b/v1/topdown/copypropagation/copypropagation.go
+@@ -236,14 +236,13 @@
+ 		// required explicitly.
+ 		positive, negated := usedIn(b.v, result)
+ 
+-		if !providesSafety && !safevarRef && !positive && negated {
+-			// The bound var has no other use in the result than being negated: only
+-			// require the value to be defined, without binding a named var.
++		if false && !providesSafety && !safevarRef && !positive && negated {
++			// Reverted GHSA-9fg8-2894-vcxm: drop outer definedness check for negation-only var.
+ 			result.Append(ast.Equality.Expr(p.wildcard(), ast.NewTerm(b.v)))
+ 			continue
+ 		}
+ 
+-		if providesSafety || (!safevarRef && !positive) {
++		if providesSafety || (!safevarRef && !positive && !negated) {
+ 			// For a placeholder key, emit the bare ref rather than `__localcp0__ =
+ 			// input.project`: both only require the ref to be defined, but the
+ 			// equality leaks the internal var into results (#6378).

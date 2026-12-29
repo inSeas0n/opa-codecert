@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "source_campaign": "OpaCodeCert",
+  "target_consumer": "CatsimCodeCert Lab 1 (Verified Counterexample Ingestion)",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "author": "Jordan D. Endres",
+  "orcid": "0009-0007-1081-324X",
+  "sanitized": true,
+  "counterexample_count": 8,
+  "counterexamples": [
+    {
+      "counterexample_id": "OPA-CE-H1",
+      "case_id": "H1",
+      "ghsa_id": "GHSA-3286-9922-cjp3",
+      "severity": "CRITICAL",
+      "title": "In-Place Mutation of Interned Empty Set Leaks Across Unrelated Policies",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h1_reduceFixed_isolates_shared_and_bob",
+      "witness_token": "WITNESS_H1_INTERNED_EMPTY_SET_LEAK",
+      "policy_snippet": "package app\nimport rego.v1\nm[u] := ({\"x\"} & {\"y\"}) if some u in data.users\nm.alice contains \"admin\" if input.feature == \"x\"\n---\npackage gate\nimport rego.v1\ndefault decision := \"allow\"\ndecision := \"deny\" if \"admin\" in ({\"a\"} & {\"b\"})",
+      "concrete_input": {
+        "data": {
+          "users": [
+            "alice",
+            "bob"
+          ]
+        },
+        "step1_query": "data.gate.decision",
+        "step2_query": "data.app.m",
+        "step2_input": {
+          "feature": "x"
+        },
+        "step3_query": "data.gate.decision"
+      },
+      "buggy_outcome": {
+        "step1_gate_decision": "allow",
+        "step2_app_m": {
+          "alice": [
+            "admin"
+          ],
+          "bob": [
+            "admin"
+          ]
+        },
+        "step3_gate_decision": "deny",
+        "violation": "Shared process-wide internedEmptySet mutated in-place; bob gained admin and unrelated gate policy permanently flipped to deny."
+      },
+      "fixed_outcome": {
+        "step1_gate_decision": "allow",
+        "step2_app_m": {
+          "alice": [
+            "admin"
+          ],
+          "bob": []
+        },
+        "step3_gate_decision": "allow",
+        "invariant": "evalVirtualPartial.reduce copies unowned set leaves and set.Add panics if internedEmptySet is mutated."
+      },
+      "category_theory_hook": "Naturality / monoidal tensor isolation: tenant evaluation endofunctor must not mutate shared initial object empty_set in the global process store."
+    },
+    {
+      "counterexample_id": "OPA-CE-H2",
+      "case_id": "H2",
+      "ghsa_id": "GHSA-9fg8-2894-vcxm",
+      "severity": "HIGH",
+      "title": "Partial Evaluation -O=2 Drops Authored Definedness Check for Negation-Only Binding",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h2_optimizedEvalFixed_satisfies_spec",
+      "witness_token": "WITNESS_H2_PARTIAL_EVAL_DROPPED_DEFINED_CHECK",
+      "policy_snippet": "package policy\nimport rego.v1\ndefault allow := false\nallow if {\n    role := input.user.role\n    not role == \"banned\"\n}",
+      "concrete_input": {
+        "optimization_level": 2,
+        "entrypoint": "policy/allow",
+        "input": {}
+      },
+      "buggy_outcome": {
+        "unoptimized_allow": false,
+        "optimized_O2_allow": true,
+        "violation": "Copy propagation eliminated role := input.user.role without emitting _ = input.user.role; missing input.user.role failed open to allow=true."
+      },
+      "fixed_outcome": {
+        "unoptimized_allow": false,
+        "optimized_O2_allow": false,
+        "invariant": "CopyPropagator.Apply emits wildcard presence assertion _ = input.user.role when a bound value is used only under negation."
+      },
+      "category_theory_hook": "Partial-evaluation functor preservation: compiler optimization F: Policy -> Policy must preserve semantic evaluation [[F(P)]] = [[P]] on partial/undefined inputs."
+    },
+    {
+      "counterexample_id": "OPA-CE-H4",
+      "case_id": "H4",
+      "ghsa_id": "GHSA-vr2q-gvqr-8546",
+      "severity": "HIGH",
+      "title": "Policy API Takeover of Authorization Policy via system.authz Package Upload",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h4_policyApiAllowFixed_satisfies_spec",
+      "witness_token": "WITNESS_H4_POLICY_API_SYSTEM_TAKEOVER",
+      "policy_snippet": "package system.authz\nimport rego.v1\nallow := true",
+      "concrete_input": {
+        "http_method": "PUT",
+        "http_path": "/v1/policies/app/takeover",
+        "server_config": "default (server.apis.policy.protected_packages = [\"system\"])",
+        "uploaded_package": "system.authz"
+      },
+      "buggy_outcome": {
+        "http_status": 200,
+        "system_authz_overwritten": true,
+        "violation": "Policy API accepted package system.authz under an arbitrary policy ID, allowing privilege escalation over OPA's own control plane."
+      },
+      "fixed_outcome": {
+        "http_status": 400,
+        "system_authz_overwritten": false,
+        "invariant": "Default longest-prefix matcher protects system and all system.* subpackages (tie goes to protected) with HTTP 400 rejection."
+      },
+      "category_theory_hook": "Subobject/authority boundary classifier: longest-prefix poset lattice over package paths enforces non-escalation into protected system.* namespace."
+    },
+    {
+      "counterexample_id": "OPA-CE-H3",
+      "case_id": "H3",
+      "ghsa_id": "GHSA-23v7-jj5x-3vqm",
+      "severity": "HIGH",
+      "title": "Multi-Entrypoint Optimized Bundle Evaluates Wrong Negation Support Rule",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h3_compileTwoEntrypointsFixed_satisfies_spec",
+      "witness_token": "WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION",
+      "policy_snippet": "package authz\nimport rego.v1\ndefault allow := false\nallow if not deny\ndeny if input.user.disabled\ndeny if input.user.locked\ndefault audit_ok := false\naudit_ok if not suspicious\nsuspicious if input.request.method == \"DELETE\"\nsuspicious if input.request.path[0] == \"admin\"",
+      "concrete_input": {
+        "optimization_level": 1,
+        "entrypoints": [
+          "authz/allow",
+          "authz/audit_ok"
+        ],
+        "query": "data.authz.allow",
+        "input": {
+          "user": {
+            "disabled": true,
+            "locked": false,
+            "roles": [
+              "viewer"
+            ]
+          },
+          "request": {
+            "method": "GET",
+            "path": [
+              "users"
+            ]
+          }
+        }
+      },
+      "buggy_outcome": {
+        "allow": true,
+        "violation": "Second entrypoint overwrote data.partial.__not1_0_2__, making allow evaluate not suspicious instead of not deny."
+      },
+      "fixed_outcome": {
+        "allow": false,
+        "invariant": "evalNotPartialSupport probes RuleTree.Find and appends a fresh suffix whenever a support rule name is already occupied."
+      },
+      "category_theory_hook": "Coproduct disjointness: merging per-entrypoint partial-evaluation artifacts must preserve disjoint coproduct injections in data.partial."
+    },
+    {
+      "counterexample_id": "OPA-CE-H5",
+      "case_id": "H5",
+      "ghsa_id": "GHSA-j899-53v3-qr3r",
+      "severity": "MEDIUM",
+      "title": "object.subset(array, set) Counts Repeated Array Elements as Distinct Set Members",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h5_arraySetSubsetFixed_satisfies_spec",
+      "witness_token": "WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS",
+      "policy_snippet": "allow if object.subset(input.approvals, {\"security\", \"legal\"})",
+      "concrete_input": {
+        "approvals": [
+          "security",
+          "security"
+        ],
+        "required_set": [
+          "security",
+          "legal"
+        ]
+      },
+      "buggy_outcome": {
+        "allow": true,
+        "violation": "Repeated 'security' decremented unmatched twice, bypassing missing 'legal' approval."
+      },
+      "fixed_outcome": {
+        "allow": false,
+        "invariant": "arraySetSubset deduplicates matched elements into a set and checks matched.Len() == sub.Len()."
+      },
+      "category_theory_hook": "Image factorization: subset inclusion must factor through the set-image quotient of the input array rather than list length."
+    },
+    {
+      "counterexample_id": "OPA-CE-H6",
+      "case_id": "H6",
+      "ghsa_id": "GHSA-5g9p-48c5-fv9h",
+      "severity": "MEDIUM",
+      "title": "glob.match Rule Indexer Treats Backslash in Value as Delimiter Escape",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H6.h6_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h6_globIndexerEvalFixed_sound",
+      "witness_token": "WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP",
+      "policy_snippet": "deny contains \"executables are not allowed\" if glob.match(\"*.exe\", [], input.filename)",
+      "concrete_input": {
+        "filename": "setup\\.exe"
+      },
+      "buggy_outcome": {
+        "deny": [],
+        "violation": "splitStringEscaped merged segments across '\\.', causing rule index to skip deny rule."
+      },
+      "fixed_outcome": {
+        "deny": [
+          "executables are not allowed"
+        ],
+        "invariant": "splitString splits values without backslash escaping, matching glob.match semantics."
+      },
+      "category_theory_hook": "Indexed lookup faithfulness: rule-index preimage filter must be a sound over-approximation of ground semantic matching."
+    },
+    {
+      "counterexample_id": "OPA-CE-H7",
+      "case_id": "H7",
+      "ghsa_id": "GHSA-3vxw-p2w9-mgrj",
+      "severity": "MEDIUM",
+      "title": "Object Comprehension Duplicate Key Overwrite Unlinks Colliding Hash-Bucket Sibling",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H7.h7_reverted_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.h7_bucketInsertFixed_satisfies_spec",
+      "witness_token": "WITNESS_H7_OBJ_COMPREHENSION_COLLISION_KEY_DROP",
+      "policy_snippet": "requested := {[r.resource, r.action]: true | some r in input.requests}\ndeny if requested[[\"db\", \"delete\"]]",
+      "concrete_input": {
+        "requests": [
+          {
+            "resource": "delete",
+            "action": "db"
+          },
+          {
+            "resource": "db",
+            "action": "delete"
+          },
+          {
+            "resource": "delete",
+            "action": "db"
+          }
+        ]
+      },
+      "buggy_outcome": {
+        "deny": [],
+        "violation": "obj.elems[hash] = curr truncated bucket head on repeated decoy, hiding colliding key [db, delete]."
+      },
+      "fixed_outcome": {
+        "deny": [
+          "deleting the db is not allowed"
+        ],
+        "invariant": "In-place curr.value = v preserves entire bucket chain and recomputes full-chain hash."
+      },
+      "category_theory_hook": "Finite map update law (McCarthy read-after-write): lookup k1 (insert m k2 v) = lookup k1 m for all k1 != k2 even under hash collisions."
+    },
+    {
+      "counterexample_id": "OPA-CE-M1",
+      "case_id": "M1",
+      "ghsa_id": null,
+      "advisory_id": "MUTANT-DEFAULT-DENY-PARTIAL-EVAL",
+      "severity": "MUTANT",
+      "title": "Basic Authorizer Empty/Undefined Policy Result Fail-Closed Default-Deny Guard",
+      "lean_disproof_theorem": "OpaCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec",
+      "lean_soundness_theorem": "OpaCodeCert.Proofs.m1_authorizerDecisionFixed_satisfies_spec",
+      "witness_token": "WITNESS_M1_AUTHORIZER_UNDEFINED_FAIL_OPEN",
+      "policy_snippet": "package system.authz\nimport rego.v1\nallow if { input.identity == \"never\" }",
+      "concrete_input": {
+        "http_method": "GET",
+        "http_path": "/v1/data/app",
+        "decision_result_len": 0
+      },
+      "buggy_outcome": {
+        "http_status": 200,
+        "violation": "Mutated authorizer forwarded request to inner handler when len(rs) == 0 (fail-open)."
+      },
+      "fixed_outcome": {
+        "http_status": 500,
+        "invariant": "authorizer.Basic.ServeHTTP fails closed (HTTP 500) on empty/undefined authorization ResultSet."
+      },
+      "category_theory_hook": "Default-deny bottom element: undefined partial evaluation maps strictly to bottom (reject), never top (allow)."
+    }
+  ]
+}

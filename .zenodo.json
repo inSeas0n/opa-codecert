@@ -1,0 +1,37 @@
+{
+  "title": "OpaCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of Open Policy Agent v1.23.3",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-29",
+  "description": "Machine-checked Pure-Init Lean 4.37.0 real-code formal verification of open-policy-agent/opa v1.23.3 (commit 709b0ad609bf523d997db014361069a2e2ba56c2) across 7 historical GitHub Security Advisories (H1-H7) and 1 fail-closed default-deny authorizer mutant (M1). Ships 66 zero-axiom public project theorems (78 total including 12 private helpers; 0 Mathlib, 0 external Lake deps, 0 Classical.choice, 0 Quot.sound, 0 sorryAx, 0 native_decide), 37 Palomar axiom-pinned headlines, 6/6 failing negative controls, Phase-0 Z3 5.4.1 10/10 PROVED_UNSAT pre-lock (48/48 ablation), 160/160 live Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 8/8 isolated TempDir CVE-reintroduction PASS_BUG_CAUGHT catches, Palomar Kernel #6 PASS_TRUSTED_CLOSURE (0 smuggled), Palomar Kernel #7 PASS_KERNEL7_QED_LEAF (0 trust-critical violations), and 0.4315% Tier-1 Dual-TCB (26 / 6,026 LOC). Independent personal research by Jordan D. Endres with AI assistance from Antigravity; not affiliated with Open Policy Agent, Styra, CNCF, the Linux Foundation, or Google.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "Open Policy Agent",
+    "Rego",
+    "Go Security",
+    "Partial Evaluation",
+    "Palomar Multi-Kernel",
+    "CVE Reintroduction",
+    "Trusted Computing Base"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/opa-codecert",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

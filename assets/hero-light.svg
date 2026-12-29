@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="OpaCodeCert v1.0.0 Verification Hero (Light)">
+  <defs>
+    <linearGradient id="opacc-bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F8FAFF"/>
+      <stop offset="100%" stop-color="#F1F5FE"/>
+    </linearGradient>
+    <linearGradient id="opacc-bar-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#opacc-bg-light)" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="20" y="16" width="860" height="4" rx="2" fill="url(#opacc-bar-light)"/>
+
+  <text x="36" y="66" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" fill="#1F1F1F">OpaCodeCert</text>
+  <rect x="296" y="39" width="124" height="30" rx="15" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="358" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#174EA6">OPA v1.23.3</text>
+  <rect x="432" y="39" width="212" height="30" rx="15" fill="#E6F4EA" stroke="#A8DAB5" stroke-width="1"/>
+  <text x="538" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#137333">Pure-Init Lean 4.37.0</text>
+  <rect x="656" y="39" width="208" height="30" rx="15" fill="#F3E8FD" stroke="#D7AEFB" stroke-width="1"/>
+  <text x="760" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#7627BB">Palomar 7/7 Verified</text>
+
+  <text x="36" y="102" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#444746">Standalone formal verification of Open Policy Agent across 7 GHSAs (H1–H7), default-deny M1, and Z3 5.4.1 pre-lock</text>
+
+  <rect x="36" y="128" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="56" y="158" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">ISOLATED TEMPDIR CVE-REINTRO</text>
+  <text x="56" y="198" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1A73E8">8 / 8 PASS_BUG_CAUGHT</text>
+  <text x="56" y="226" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">H1–H7 + M1 · 0 mirages · CGO_ENABLED=0 · immutable</text>
+
+  <rect x="460" y="128" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="480" y="158" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">LIVE PURE-GO C3/A PARITY</text>
+  <text x="480" y="198" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#137333">160 / 160 (r = 1.000)</text>
+  <text x="480" y="226" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">160 unique payloads · 78 accept / 82 reject · 0 stubs</text>
+
+  <rect x="36" y="258" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="56" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">ZERO-AXIOM LEAN 4.37.0 TOWER</text>
+  <text x="56" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#7627BB">66 Public · 37 Pins</text>
+  <text x="56" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">66 [] · 6/6 neg refuted · Kernel #6 &amp; #7 QED_LEAF clean</text>
+
+  <rect x="460" y="258" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="480" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">ANTI-GOODHART DUAL-TCB &amp; Z3</text>
+  <text x="480" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#D93025">0.43% Tier-1 Owned</text>
+  <text x="480" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">26 / 6,026 LOC · Z3 10/10 UNSAT (48/48 ablation)</text>
+
+  <text x="36" y="396" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) · MIT License · No OPA/CNCF/Google affiliation</text>
+</svg>

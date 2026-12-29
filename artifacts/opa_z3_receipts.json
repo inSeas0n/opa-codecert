@@ -1,0 +1,367 @@
+{
+  "schema_version": "opa-codecert-z3-prelock-v1",
+  "z3_version": "5.4.1",
+  "cuda_visible_devices": "-1",
+  "ast_implies_count": 0,
+  "total_laws": 10,
+  "proved_unsat_count": 10,
+  "anti_vacuity_sat_count": 10,
+  "ablation_total_guards": 48,
+  "ablation_flipped_sat": 48,
+  "ablation_rate": 1.0,
+  "ok": true,
+  "laws": [
+    {
+      "law_id": "OPA-01",
+      "slot": "H1-GHSA-3286-9922-cjp3",
+      "title": "Copy-on-write ownership tracking and singleton guard prevent cross-policy mutation of interned empty set",
+      "guard_count": 7,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_shared_starts_empty",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_copy_on_unowned_leaf",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_cow_blocks_eval_mutation",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_owned_leaf_not_shared",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_singleton_guard_enforced",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_singleton_blocks_direct_mutation",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_shared_len_invariant",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-02",
+      "slot": "H2-GHSA-9fg8-2894-vcxm",
+      "title": "Partial evaluation copy propagation retains outer definedness check for negation-only bindings",
+      "guard_count": 3,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_authored_semantics",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_emit_presence_for_neg_only",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_optimized_semantics",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-03",
+      "slot": "H3-GHSA-23v7-jj5x-3vqm",
+      "title": "Multi-entrypoint support rule allocation guarantees distinct negation rule names without overwriting prior entrypoints",
+      "guard_count": 4,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_ep1_valid_id",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_collision_loop_active",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_fresh_suffix_allocation",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_overwrite_iff_same_name",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-04",
+      "slot": "H4-GHSA-vr2q-gvqr-8546",
+      "title": "Policy API longest-prefix matcher with tie-to-protected rejects system.* writes/reads/deletes with HTTP 400",
+      "guard_count": 4,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_system_prefix_matched",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_no_longer_carveout",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_longest_prefix_tie_protected",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_policy_api_enforces_matcher",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-05",
+      "slot": "H5-GHSA-j899-53v3-qr3r",
+      "title": "Distinct matched-set accounting in object.subset(array, set) prevents repeated elements masking missing requirements",
+      "guard_count": 6,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_a0_single_element",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_a1_single_element",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_distinct_e0",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_distinct_e1",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_subset_requires_all_distinct",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_subset_accepted",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-06",
+      "slot": "H6-GHSA-5g9p-48c5-fv9h",
+      "title": "Rule indexer splits glob.match values without backslash escaping and skips indexing escaped patterns",
+      "guard_count": 5,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_glob_positive_segs",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_unescaped_split_matches_glob",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_escaped_pattern_bypasses_index",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_rule_eval_iff_not_skipped",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_backslash_in_value_does_not_alter_glob_segs",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-07",
+      "slot": "H7-GHSA-3vxw-p2w9-mgrj",
+      "title": "In-place value update on repeated object comprehension key keeps colliding hash-bucket chain and full bucket hash",
+      "guard_count": 6,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_decoy_present",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_target_present",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_preserve_bucket_head",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_hash_walks_chain",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_lookup_after_overwrite",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_hash_accuracy",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-08",
+      "slot": "M1-MUTANT-DEFAULT-DENY",
+      "title": "OPA server basic authorizer fails closed on empty/undefined ResultSet and non-true decisions",
+      "guard_count": 3,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_nonempty_rs_required",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_explicit_true_required",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_request_allowed",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-09",
+      "slot": "Composition-ControlPlane",
+      "title": "Joint H1 set copy-on-write, H4 system.* package protection, and M1 default-deny preserve system.authz isolation",
+      "guard_count": 5,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_h1_set_isolation",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_h4_system_pkg_protected",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_m1_default_deny",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_authz_integrity_from_h1_h4",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_denial_from_integrity_and_m1",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    },
+    {
+      "law_id": "OPA-10",
+      "slot": "Master-Admission",
+      "title": "OpaCodeCert release gate binds 8/8 BugInjection catches, Dual-TCB <= 5.0%, propext-only axioms, and 0 QED_LEAF violations",
+      "guard_count": 5,
+      "verdict": "PROVED_UNSAT",
+      "anti_vacuity_sat": true,
+      "ablation_all_sat": true,
+      "ablations": [
+        {
+          "dropped_guard": "g_all_8_slots_caught",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_tcb_bounded",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_zero_disallowed_axioms",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_zero_qed_leaf_viols",
+          "result": "sat",
+          "flipped_to_sat": true
+        },
+        {
+          "dropped_guard": "g_admitted",
+          "result": "sat",
+          "flipped_to_sat": true
+        }
+      ]
+    }
+  ],
+  "receipt_sha256": "497c7277e2a49583b741155cb7b576dcf2c551acddbaf31c2e7f7ad669a704f1",
+  "determinism_verified": true
+}

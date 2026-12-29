@@ -1,0 +1,30 @@
+{
+  "schema_version": "palomar.kernel7.qed_leaf.dual_ledger.v1",
+  "repo_name": "opa-codecert",
+  "rel_path": "opa-codecert",
+  "scope": "codecert",
+  "lake_dirs_checked": [
+    "lean"
+  ],
+  "dual_lake": false,
+  "verdict": "PASS_KERNEL7_QED_LEAF",
+  "qed_leaf_outcome": "passed",
+  "qed_leaf_reasons": [],
+  "pre_import_initialize_clean": true,
+  "lean_env_inspected": true,
+  "modules_scanned_count": 37,
+  "inspected_const_count": 334,
+  "inspected_theorem_count": 98,
+  "comparator_target_theorems": 37,
+  "comparator_found_theorems": 37,
+  "findings": [],
+  "trust_critical_count": 0,
+  "cli_driver_only_count": 0,
+  "findings_by_kind": {},
+  "logical_violations": [],
+  "exec_violations": [],
+  "repo_unmodified": true,
+  "dirty_before": 14,
+  "dirty_after": 14,
+  "error": ""
+}

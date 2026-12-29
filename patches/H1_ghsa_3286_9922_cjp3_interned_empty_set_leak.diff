@@ -1,0 +1,25 @@
+--- a/v1/ast/term.go
++++ b/v1/ast/term.go
+@@ -1946,7 +1946,7 @@
+ 	// Add is the only entry point that mutates an already-built set, so we
+ 	// guard it here rather than in insert. Mutating the shared interned empty
+ 	// set would corrupt a value shared across evaluations, so we reject it.
+-	if s == internedEmptySet {
++	if false && s == internedEmptySet {
+ 		panic("ast: attempt to mutate the shared interned set")
+ 	}
+ 	s.insert(t, true)
+--- a/v1/topdown/eval.go
++++ b/v1/topdown/eval.go
+@@ -4101,9 +4101,8 @@
+ 				if !ok {
+ 					return nil, false, objectDocKeyConflictErr(head.Location)
+ 				}
+-				if leaves.ownsSet(leaf) {
+-					// We created this set earlier in this loop, so we may
+-					// mutate it in place.
++				if leaves.ownsSet(leaf) || true {
++					// Reverted GHSA-3286-9922-cjp3: mutate shared set in place without copy-on-write.
+ 					set = &s
+ 				} else {
+ 					// The existing set is shared (a compiled rule-head literal

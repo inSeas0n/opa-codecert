@@ -1,0 +1,18 @@
+{
+  "case_id": "H6",
+  "advisory_id": "GHSA-5g9p-48c5-fv9h",
+  "ghsa_id": "GHSA-5g9p-48c5-fv9h",
+  "category": "historical_cve",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "upstream_fix_commit": "84d881f2e3cad3ea1a738ec900373b3a0a6342f1",
+  "target_files": [
+    "v1/ast/index.go"
+  ],
+  "patch": "patches/H6_ghsa_5g9p_48c5_fv9h_glob_match_indexer_backslash.diff",
+  "patch_sha256": "e2b8c78a8e004dcc31b70836e4c033e88c27b5e03399a7b15ead1b10bb7a1c56",
+  "witness_token": "WITNESS_H6_GLOB_MATCH_INDEXER_BACKSLASH_SKIP",
+  "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H6/Disproof.lean",
+  "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H6.h6_reverted_violates_spec"
+}

@@ -1,0 +1,13 @@
+--- a/v1/server/authorizer/authorizer.go
++++ b/v1/server/authorizer/authorizer.go
+@@ -142,8 +142,8 @@
+ 	}
+ 
+ 	if len(rs) == 0 {
+-		// Authorizer was configured but no policy defined. This indicates an internal error or misconfiguration.
+-		writer.Error(w, http.StatusInternalServerError, types.NewErrorV1(types.CodeInternal, types.MsgUnauthorizedUndefinedError))
++		// Mutated M1: fail open on empty/undefined authorization decision.
++		b.inner.ServeHTTP(w, r)
+ 		return
+ 	}
+ 

@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "upstream_checkout_present": true,
+  "upstream_pin_present": true,
+  "audit_mode": "comment_stripped_go_surface_and_witness",
+  "crash_or_dos_payloads_authored": 0,
+  "checks_total": 11,
+  "checks_passed": 11,
+  "unpatched_defects_found": 0,
+  "unpatched_findings": [],
+  "auto_embargo_latched": false,
+  "ghsa_patched_verified": true,
+  "upstream_security_url": "https://www.openpolicyagent.org/security",
+  "upstream_advisories_url": "https://github.com/open-policy-agent/opa/security/advisories",
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "per_file": {
+    "v1/ast/term.go": {
+      "checks_total": 2,
+      "checks_passed": 2,
+      "ok": true
+    },
+    "v1/ast/interning.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    },
+    "v1/topdown/eval.go": {
+      "checks_total": 2,
+      "checks_passed": 2,
+      "ok": true
+    },
+    "v1/topdown/copypropagation/copypropagation.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    },
+    "v1/server/server.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    },
+    "v1/server/internal/policyapi/config.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    },
+    "v1/topdown/subset.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    },
+    "v1/ast/index.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    },
+    "v1/server/authorizer/authorizer.go": {
+      "checks_total": 1,
+      "checks_passed": 1,
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "check_id": "H1_term_singleton_guard",
+      "file": "v1/ast/term.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H1_interning_binding",
+      "file": "v1/ast/interning.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H1_eval_cow_ownership",
+      "file": "v1/topdown/eval.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H2_copyprop_neg_definedness",
+      "file": "v1/topdown/copypropagation/copypropagation.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H3_entrypoint_support_fresh",
+      "file": "v1/topdown/eval.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H4_server_protected_pkg",
+      "file": "v1/server/server.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H4_policyapi_matcher",
+      "file": "v1/server/internal/policyapi/config.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H5_subset_distinct_match",
+      "file": "v1/topdown/subset.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H6_glob_index_unescaped",
+      "file": "v1/ast/index.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "H7_obj_insert_bucket_chain",
+      "file": "v1/ast/term.go",
+      "ok": true,
+      "missing_guards": []
+    },
+    {
+      "check_id": "M1_authorizer_fail_closed",
+      "file": "v1/server/authorizer/authorizer.go",
+      "ok": true,
+      "missing_guards": []
+    }
+  ],
+  "ok": true
+}

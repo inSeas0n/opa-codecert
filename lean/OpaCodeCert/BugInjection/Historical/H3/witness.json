@@ -1,0 +1,18 @@
+{
+  "case_id": "H3",
+  "advisory_id": "GHSA-23v7-jj5x-3vqm",
+  "ghsa_id": "GHSA-23v7-jj5x-3vqm",
+  "category": "historical_cve",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "upstream_fix_commit": "76e70f9f4974a586ce1eb205d34e458e306b19a1",
+  "target_files": [
+    "v1/topdown/eval.go"
+  ],
+  "patch": "patches/H3_ghsa_23v7_jj5x_3vqm_entrypoint_negation_collision.diff",
+  "patch_sha256": "ffaa8e8fdb3c996ec74a3cb8d1e48b2adee99082873366773e67e58342218726",
+  "witness_token": "WITNESS_H3_MULTI_ENTRYPOINT_NEGATION_COLLISION",
+  "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H3/Disproof.lean",
+  "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec"
+}

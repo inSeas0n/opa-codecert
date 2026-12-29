@@ -1,0 +1,18 @@
+{
+  "case_id": "H5",
+  "advisory_id": "GHSA-j899-53v3-qr3r",
+  "ghsa_id": "GHSA-j899-53v3-qr3r",
+  "category": "historical_cve",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "upstream_fix_commit": "d8ea96e26306e57308b7b83e0e15994e5661fdd7",
+  "target_files": [
+    "v1/topdown/subset.go"
+  ],
+  "patch": "patches/H5_ghsa_j899_53v3_qr3r_object_subset_repeated_elem.diff",
+  "patch_sha256": "1ddffb8c1d29dd8517a4334ed2d2ca3f881dd595ccd22774c24da543a5a64a4f",
+  "witness_token": "WITNESS_H5_OBJECT_SUBSET_REPEATED_ELEM_BYPASS",
+  "lean_file": "lean/OpaCodeCert/BugInjection/Historical/H5/Disproof.lean",
+  "lean_disproof_theorem": "OpaCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec"
+}

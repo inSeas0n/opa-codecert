@@ -1,0 +1,1502 @@
+{
+  "ok": true,
+  "total_vectors": 160,
+  "unique_payload_count": 160,
+  "agreed_vectors": 160,
+  "agreement_rate": 1,
+  "integer_gate_20agr_ge_17tot": true,
+  "pearson_r": 1,
+  "epistemic_null_n_ge_5": true,
+  "per_suite": {
+    "H1": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 12,
+      "reject": 8
+    },
+    "H2": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H3": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 9,
+      "reject": 11
+    },
+    "H4": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 9,
+      "reject": 11
+    },
+    "H5": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H6": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "H7": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "M1": {
+      "total": 20,
+      "agreed": 20,
+      "accept": 8,
+      "reject": 12
+    }
+  },
+  "rows": [
+    {
+      "id": "H1-01",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-02",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-03",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-04",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-05",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-06",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-07",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-08",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-09",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-10",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-11",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-12",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-13",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-14",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-15",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-16",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-17",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-18",
+      "cve": "H1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H1-19",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H1-20",
+      "cve": "H1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-01",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-02",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-03",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-04",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-05",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-06",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-07",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-08",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-09",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-10",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-11",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-12",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-13",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-14",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-15",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-16",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-17",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-18",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H2-19",
+      "cve": "H2",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H2-20",
+      "cve": "H2",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-01",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-02",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-03",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-04",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-05",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-06",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-07",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-08",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-09",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-10",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-11",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-12",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-13",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-14",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-15",
+      "cve": "H3",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H3-16",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-17",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-18",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-19",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H3-20",
+      "cve": "H3",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-01",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-02",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-03",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-04",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-05",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-06",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-07",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-08",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-09",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-10",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-11",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-12",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-13",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-14",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-15",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-16",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-17",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-18",
+      "cve": "H4",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H4-19",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H4-20",
+      "cve": "H4",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-01",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-02",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-03",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-04",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-05",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-06",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-07",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-08",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-09",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-10",
+      "cve": "H5",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H5-11",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-12",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-13",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-14",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-15",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-16",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-17",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-18",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-19",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H5-20",
+      "cve": "H5",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-01",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-02",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-03",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-04",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-05",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-06",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-07",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-08",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-09",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-10",
+      "cve": "H6",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H6-11",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-12",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-13",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-14",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-15",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-16",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-17",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-18",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-19",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H6-20",
+      "cve": "H6",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-01",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-02",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-03",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-04",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-05",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-06",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-07",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-08",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-09",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-10",
+      "cve": "H7",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "H7-11",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-12",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-13",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-14",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-15",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-16",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-17",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-18",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-19",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "H7-20",
+      "cve": "H7",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-01",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-02",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-03",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-04",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-05",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-06",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-07",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-08",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-09",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-10",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-11",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-12",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-13",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-14",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-15",
+      "cve": "M1",
+      "lean_accept": true,
+      "go_accept": true,
+      "lean_bit": 1,
+      "go_bit": 1,
+      "agreed": true
+    },
+    {
+      "id": "M1-16",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-17",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-18",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-19",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    },
+    {
+      "id": "M1-20",
+      "cve": "M1",
+      "lean_accept": false,
+      "go_accept": false,
+      "lean_bit": 0,
+      "go_bit": 0,
+      "agreed": true
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "ok": true,
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_max_pct": 5.0,
+  "tier1_gate_pass": true,
+  "files_scanned": 51,
+  "tier1_spec_loc": 26,
+  "project_owned_loc": 6026,
+  "full_repo_loc": 6026,
+  "strata_4_project_owned": {
+    "tier1_spec_loc": 26,
+    "tier2_model_loc": 231,
+    "disjoint_proof_lean_loc": 1233,
+    "verified_lean_loc": 1464,
+    "safe_host_loc": 4536,
+    "safe_host_go_loc": 1092,
+    "safe_host_python_loc": 3444,
+    "project_owned_total_loc": 6026,
+    "tier1_owned_pct": 0.4315,
+    "partition_sum_exact": true
+  },
+  "strata_5_full_repo": {
+    "project_owned_total_loc": 6026,
+    "stratum_5_vendored_canon_loc": 0,
+    "stratum_5_vendored_canon_raw_lines": 0,
+    "full_repo_total_loc": 6026,
+    "tier1_full_pct_informational": 0.4315
+  },
+  "rc_bridge_components": {
+    "lean_owned_plus_vendor_loc": 1490,
+    "go_safe_host_loc": 1092,
+    "python_total_loc": 3444,
+    "python_docstring_lines": 75,
+    "python_code_excluding_docstrings": 3369
+  },
+  "theorems": {
+    "project_owned_public": 66,
+    "project_owned_private": 12,
+    "project_owned_total": 78,
+    "vendored_canon_public": 0,
+    "vendored_canon_private": 0,
+    "vendored_canon_total": 0,
+    "repo_pos_theorems_total": 78
+  },
+  "violations": [],
+  "per_file": {
+    "lean/Challenge.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 38,
+      "raw_lines": 81,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/EmitGoldenVectors.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 262,
+      "raw_lines": 317,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/All.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 24,
+      "raw_lines": 29,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H1/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 19,
+      "raw_lines": 29,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H1/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 13,
+      "raw_lines": 23,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H1/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 19,
+      "raw_lines": 32,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H2/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 13,
+      "raw_lines": 22,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H2/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 11,
+      "raw_lines": 21,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H2/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 11,
+      "raw_lines": 23,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H3/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 13,
+      "raw_lines": 22,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H3/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 11,
+      "raw_lines": 21,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H3/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 9,
+      "raw_lines": 22,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H4/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 13,
+      "raw_lines": 22,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H4/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 11,
+      "raw_lines": 21,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H4/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 9,
+      "raw_lines": 21,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H5/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 13,
+      "raw_lines": 22,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H5/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 9,
+      "raw_lines": 19,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H5/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 12,
+      "raw_lines": 25,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H6/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 14,
+      "raw_lines": 23,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H6/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 11,
+      "raw_lines": 21,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H6/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 27,
+      "raw_lines": 47,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H7/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 15,
+      "raw_lines": 24,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H7/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 9,
+      "raw_lines": 19,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Historical/H7/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 18,
+      "raw_lines": 35,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Mutants/M1/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 12,
+      "raw_lines": 21,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Mutants/M1/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 11,
+      "raw_lines": 21,
+      "public_theorems": 2,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/BugInjection/Mutants/M1/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 12,
+      "raw_lines": 23,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Proofs/CompilerProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 114,
+      "raw_lines": 139,
+      "public_theorems": 10,
+      "private_theorems": 2,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Proofs/CompositionProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 46,
+      "raw_lines": 67,
+      "public_theorems": 4,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Proofs/EvaluatorProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 296,
+      "raw_lines": 341,
+      "public_theorems": 17,
+      "private_theorems": 9,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Proofs/PolicyApiProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 62,
+      "raw_lines": 86,
+      "public_theorems": 10,
+      "private_theorems": 1,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Spec/CompilerSpec.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 71,
+      "raw_lines": 119,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Spec/EvaluatorSpec.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 113,
+      "raw_lines": 198,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Spec/PolicyApiSpec.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 47,
+      "raw_lines": 83,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert/Spec/SecuritySpec.lean": {
+      "lang": "lean",
+      "stratum": "stratum_1_tier1_spec",
+      "loc": 26,
+      "raw_lines": 59,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/OpaCodeCert.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 9,
+      "raw_lines": 14,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/VerifyAxioms.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 67,
+      "raw_lines": 138,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "harness/golden_vectors_parity_test.go": {
+      "lang": "go",
+      "stratum": "stratum_4_safe_host",
+      "loc": 815,
+      "raw_lines": 863,
+      "violations": []
+    },
+    "harness/witness_test.go": {
+      "lang": "go",
+      "stratum": "stratum_4_safe_host",
+      "loc": 277,
+      "raw_lines": 338,
+      "violations": []
+    },
+    "scripts/__init__.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 1,
+      "docstring_lines": 1,
+      "raw_lines": 1,
+      "violations": []
+    },
+    "scripts/audit_live_opa.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 206,
+      "docstring_lines": 6,
+      "raw_lines": 231,
+      "violations": []
+    },
+    "scripts/build_comparator.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 94,
+      "docstring_lines": 1,
+      "raw_lines": 110,
+      "violations": []
+    },
+    "scripts/emit_exports.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 496,
+      "docstring_lines": 8,
+      "raw_lines": 523,
+      "violations": []
+    },
+    "scripts/pin_upstream.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 135,
+      "docstring_lines": 1,
+      "raw_lines": 156,
+      "violations": []
+    },
+    "scripts/run_cve_reintro.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 275,
+      "docstring_lines": 6,
+      "raw_lines": 318,
+      "violations": []
+    },
+    "scripts/run_go_witness.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 106,
+      "docstring_lines": 2,
+      "raw_lines": 123,
+      "violations": []
+    },
+    "scripts/trust_audit.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 913,
+      "docstring_lines": 12,
+      "raw_lines": 1002,
+      "violations": []
+    },
+    "scripts/verify_all.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 355,
+      "docstring_lines": 10,
+      "raw_lines": 395,
+      "violations": []
+    },
+    "scripts/verify_opa_laws.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 475,
+      "docstring_lines": 23,
+      "raw_lines": 543,
+      "violations": []
+    },
+    "tests/test_diffo_golden_parity.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 164,
+      "docstring_lines": 4,
+      "raw_lines": 192,
+      "violations": []
+    },
+    "tests/test_opa.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 224,
+      "docstring_lines": 1,
+      "raw_lines": 269,
+      "violations": []
+    }
+  }
+}

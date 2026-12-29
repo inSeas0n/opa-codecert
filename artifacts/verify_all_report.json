@@ -1,0 +1,115 @@
+{
+  "schema_version": "opa-verify-all-v1",
+  "strict": true,
+  "upstream_present": true,
+  "upstream_pin_ok": true,
+  "z3_prelock_ok": true,
+  "verify_axioms": {
+    "file": "lean/VerifyAxioms.lean",
+    "returncode": 0,
+    "audited_count": 66,
+    "zero_axiom_count": 66,
+    "propext_only_count": 0,
+    "disallowed_count": 0,
+    "ok": true
+  },
+  "challenge": {
+    "file": "lean/Challenge.lean",
+    "returncode": 0,
+    "audited_count": 37,
+    "zero_axiom_count": 37,
+    "propext_only_count": 0,
+    "disallowed_count": 0,
+    "ok": true
+  },
+  "neg_controls": {
+    "total": 6,
+    "passed": 6,
+    "ok": true,
+    "cases": [
+      {
+        "file": "neg_01_h1_shared_set_leak_false.lean",
+        "returncode": 1,
+        "semantic_refutation": true,
+        "ok": true
+      },
+      {
+        "file": "neg_02_h2_dropped_defined_check_false.lean",
+        "returncode": 1,
+        "semantic_refutation": true,
+        "ok": true
+      },
+      {
+        "file": "neg_03_h3_entrypoint_collision_false.lean",
+        "returncode": 1,
+        "semantic_refutation": true,
+        "ok": true
+      },
+      {
+        "file": "neg_04_h4_system_pkg_allowed_false.lean",
+        "returncode": 1,
+        "semantic_refutation": true,
+        "ok": true
+      },
+      {
+        "file": "neg_05_h5_repeated_subset_bypass_false.lean",
+        "returncode": 1,
+        "semantic_refutation": true,
+        "ok": true
+      },
+      {
+        "file": "neg_06_h6_h7_m1_fail_open_false.lean",
+        "returncode": 1,
+        "semantic_refutation": true,
+        "ok": true
+      }
+    ]
+  },
+  "golden_vectors": {
+    "exact_lf_byte_match": true,
+    "total_vectors": 160,
+    "unique_payload_count": 160,
+    "accept_vectors": 78,
+    "reject_vectors": 82,
+    "ok": true
+  },
+  "trust_audit_self_test": {
+    "checks_total": 14,
+    "checks_passed": 14,
+    "ok": true
+  },
+  "dual_tcb": {
+    "tier1_spec_loc": 26,
+    "project_owned_loc": 6026,
+    "full_repo_loc": 6026,
+    "tier1_owned_pct": 0.4315,
+    "ok": true,
+    "disk_receipt_parity": true
+  },
+  "comparator_parity": true,
+  "live_audit": {
+    "ok": true,
+    "auto_embargo_latched": false,
+    "unpatched_defects_found": 0,
+    "checks_passed": 11,
+    "checks_total": 11,
+    "disk_per_file_parity": true
+  },
+  "go_harness": {
+    "returncode": 0,
+    "build_fail": false,
+    "tests_passed_total": 9,
+    "checked_vectors": 160,
+    "unique_payloads": 160,
+    "agreed_vectors": 160,
+    "pearson_r": 1.0,
+    "mismatches": 0,
+    "ok": true
+  },
+  "remotes_ok": true,
+  "sha256sums": {
+    "skipped": true
+  },
+  "errors": [],
+  "ok": true
+}

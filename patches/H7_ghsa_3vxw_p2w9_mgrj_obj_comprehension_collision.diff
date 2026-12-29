@@ -1,0 +1,10 @@
+--- a/v1/ast/term.go
++++ b/v1/ast/term.go
+@@ -2781,6 +2781,7 @@
+ 			// Update hash based on the new value, counting every entry that
+ 			// shares a key hash, not only the first.
+ 			curr.value = v
++			obj.elems[hash] = curr
+ 			obj.hash = 0
+ 			for ehash, elem := range obj.elems {
+ 				for ; elem != nil; elem = elem.next {

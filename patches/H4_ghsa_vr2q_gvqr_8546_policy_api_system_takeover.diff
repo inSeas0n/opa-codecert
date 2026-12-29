@@ -1,0 +1,11 @@
+--- a/v1/server/server.go
++++ b/v1/server/server.go
+@@ -2559,7 +2559,7 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	if !s.getPackageMatcher().Protected(path) {
++	if true || !s.getPackageMatcher().Protected(path) {
+ 		return nil
+ 	}
+ 

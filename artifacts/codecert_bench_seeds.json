@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "harbor_schema_version": "1.3",
+  "holdout_firewall": "strictly_disjoint_from_hf_bug_injection_export",
+  "upstream_repo": "https://github.com/open-policy-agent/opa",
+  "upstream_tag": "v1.23.3",
+  "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+  "total_seeds": 4,
+  "core_overlap_count": 0,
+  "seeds": [
+    {
+      "seed_id": "seed-go-r1-opa-wasm-json-is-valid-free",
+      "short_id": "S1",
+      "advisory_id": "GHSA-7f3v-xhx9-r8wj",
+      "ghsa_id": "GHSA-7f3v-xhx9-r8wj",
+      "severity": "HIGH",
+      "cvss": null,
+      "patched_version": "1.23.3",
+      "language": "go",
+      "domain": "go_policy_engine",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "wasm/src/encoding.c"
+      ],
+      "target_symbols": [
+        "opa_value_free",
+        "opa_json_parse"
+      ],
+      "summary": "Compiled Wasm json.is_valid leaked/corrupted heap without freeing parse result via opa_value_free.",
+      "upstream_repo": "https://github.com/open-policy-agent/opa",
+      "upstream_tag": "v1.23.3",
+      "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+      "verified_symbols_at_head": {
+        "wasm/src/encoding.c": [
+          "opa_value_free",
+          "opa_json_parse"
+        ]
+      }
+    },
+    {
+      "seed_id": "seed-go-r2-opa-decimal-trailing-zeros-cmp",
+      "short_id": "S2",
+      "advisory_id": "GHSA-pf4h-74fx-87r6",
+      "ghsa_id": "GHSA-pf4h-74fx-87r6",
+      "severity": "HIGH",
+      "cvss": null,
+      "patched_version": "1.20.1",
+      "language": "go",
+      "domain": "go_policy_engine",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "v1/ast/term.go"
+      ],
+      "target_symbols": [
+        "type Number",
+        "Compare",
+        "Hash"
+      ],
+      "summary": "Decimal numbers with trailing zeros compared inconsistently in ast.Number ordering and hashing.",
+      "upstream_repo": "https://github.com/open-policy-agent/opa",
+      "upstream_tag": "v1.23.3",
+      "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+      "verified_symbols_at_head": {
+        "v1/ast/term.go": [
+          "type Number",
+          "Compare",
+          "Hash"
+        ]
+      }
+    },
+    {
+      "seed_id": "seed-go-r3-opa-unsigned-bundle-missing-keyid",
+      "short_id": "S3",
+      "advisory_id": "GHSA-g2pf-6v5v-qcc8",
+      "ghsa_id": "GHSA-g2pf-6v5v-qcc8",
+      "severity": "HIGH",
+      "cvss": null,
+      "patched_version": "1.21.3",
+      "language": "go",
+      "domain": "go_policy_engine",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "v1/bundle/verify.go"
+      ],
+      "target_symbols": [
+        "VerifyBundleSignature",
+        "VerificationConfig"
+      ],
+      "summary": "Unsigned bundles were accepted when signature verification was configured without an explicit keyid.",
+      "upstream_repo": "https://github.com/open-policy-agent/opa",
+      "upstream_tag": "v1.23.3",
+      "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+      "verified_symbols_at_head": {
+        "v1/bundle/verify.go": [
+          "VerifyBundleSignature",
+          "VerificationConfig"
+        ]
+      }
+    },
+    {
+      "seed_id": "seed-go-r4-opa-data-api-path-injection",
+      "short_id": "S4",
+      "advisory_id": "CVE-2025-46569",
+      "ghsa_id": "GHSA-6m8w-jc87-6cr7",
+      "severity": "HIGH",
+      "cvss": null,
+      "patched_version": "1.4.0",
+      "language": "go",
+      "domain": "go_policy_engine",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "v1/server/server.go"
+      ],
+      "target_symbols": [
+        "stringPathToDataRef",
+        "v1DataGet"
+      ],
+      "summary": "OPA server Data API HTTP path injection of Rego via unescaped URL segments in stringPathToDataRef.",
+      "upstream_repo": "https://github.com/open-policy-agent/opa",
+      "upstream_tag": "v1.23.3",
+      "upstream_commit": "709b0ad609bf523d997db014361069a2e2ba56c2",
+      "verified_symbols_at_head": {
+        "v1/server/server.go": [
+          "stringPathToDataRef",
+          "v1DataGet"
+        ]
+      }
+    }
+  ]
+}
