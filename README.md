@@ -32,7 +32,7 @@ Part of the independent **Constellation CodeCert** real-code formal verification
 - **Phase-0 Deterministic Z3 `5.4.1`:** `10/10 PROVED_UNSAT`, `10/10` anti-vacuity `SAT`, `48/48` (`100%`) single-guard drop ablation `SAT`, `0` AST `Implies`, byte-identical `--verify-determinism` replay.
 - **Live Pure-Go C3/A Parity (`CGO_ENABLED=0`):** `160/160` exact Lean-vs-Go matches (`78` accept, `82` reject, `160` unique payloads, Pearson `r = 1.0`) driving real exported OPA APIs (`v1/rego`, `v1/compile`, `v1/server`, `v1/server/authorizer`) with `0` inline stubs and a live tampered-vector control in [tests/test_diffo_golden_parity.py](tests/test_diffo_golden_parity.py).
 - **Isolated `TemporaryDirectory()` CVE-Reintroduction:** `8/8 PASS_BUG_CAUGHT` (`0` silent mirages, `0` compile mirages, `live_repo_unchanged = true`) across all 8 LF-normalized revert patches under [patches/](patches/).
-- **Anti-Goodhart Dual-TCB:** Tier-1 [lean/OpaCodeCert/Spec/SecuritySpec.lean](lean/OpaCodeCert/Spec/SecuritySpec.lean) is `26 / 6,026 LOC` (`0.4315% <= 5.0%`), with exact `0`-residual `rc` reconciliation (`4,859 + 75 + 1,092 = 6,026 LOC`, `0`-LOC Lean delta). See [docs/TRUSTED_BASE.md](docs/TRUSTED_BASE.md).
+- **Anti-Goodhart Dual-TCB:** Tier-1 [lean/OpaCodeCert/Spec/SecuritySpec.lean](lean/OpaCodeCert/Spec/SecuritySpec.lean) is `26 / 6,061 LOC` (`0.4290% <= 5.0%`), with exact `0`-residual `rc` reconciliation (`4,893 + 76 + 1,092 = 6,061 LOC`, `0`-LOC Lean delta). See [docs/TRUSTED_BASE.md](docs/TRUSTED_BASE.md).
 - **Cross-Track Studio Counterexamples:** Concrete sanitized counterexamples (`H1`–`H7` + `M1`) exported at [artifacts/verified_counterexamples_for_studio.json](artifacts/verified_counterexamples_for_studio.json).
 
 ## Quickstart

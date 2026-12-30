@@ -20,7 +20,7 @@ from scripts.audit_live_opa import audit_live
 from scripts.build_comparator import compute_comparator_hash
 from scripts.pin_upstream import verify_pin
 from scripts.trust_audit import audit_boundary, run_self_test
-from scripts.verify_opa_laws import verify_all_laws
+from scripts.verify_opa_laws import canonical_receipt_sha256, verify_all_laws
 
 ALLOWED_PUBLIC_CODECERT_SLUGS = {
     "opa-codecert",
@@ -56,14 +56,33 @@ def test_z3_ten_law_prelock_deterministic() -> None:
     receipt_path = REPO_ROOT / "artifacts" / "opa_z3_receipts.json"
     assert receipt_path.is_file()
     disk = json.loads(receipt_path.read_text(encoding="utf-8"))
+    assert canonical_receipt_sha256(disk) == disk["receipt_sha256"]
+
     live = verify_all_laws()
+    live_replay = verify_all_laws()
     assert live["ok"] is True
     assert live["ast_implies_count"] == 0
     assert live["total_laws"] == 10
     assert live["proved_unsat_count"] == 10
     assert live["anti_vacuity_sat_count"] == 10
     assert live["ablation_rate"] == 1.0
-    assert live["receipt_sha256"] == disk["receipt_sha256"]
+    assert live["receipt_sha256"] == live_replay["receipt_sha256"]
+    assert live["laws"] == disk["laws"]
+    assert canonical_receipt_sha256(live, z3_version=disk["z3_version"]) == disk["receipt_sha256"]
+    if live["z3_version"] == disk["z3_version"]:
+        assert live["receipt_sha256"] == disk["receipt_sha256"]
+
+
+def test_z3_semantic_digest_normalizes_version_and_catches_tampering() -> None:
+    disk = json.loads((REPO_ROOT / "artifacts" / "opa_z3_receipts.json").read_text(encoding="utf-8"))
+    bumped = json.loads(json.dumps(disk))
+    bumped["z3_version"] = "5.5.0"
+    assert canonical_receipt_sha256(bumped, z3_version=disk["z3_version"]) == disk["receipt_sha256"]
+    assert canonical_receipt_sha256(bumped) != disk["receipt_sha256"]
+
+    tampered = json.loads(json.dumps(disk))
+    tampered["laws"][0]["verdict"] = "FAILED_SAT"
+    assert canonical_receipt_sha256(tampered, z3_version=disk["z3_version"]) != disk["receipt_sha256"]
 
 
 def test_trust_audit_self_test_and_dual_tcb() -> None:

@@ -20,8 +20,8 @@ abstract: >-
   66 zero-axiom public project theorems (0 Classical.choice, 0 Quot.sound, 0 sorryAx),
   Phase-0 Z3 5.4.1 10/10 pre-lock (48/48 ablation), 160/160 live Pure-Go (CGO_ENABLED=0)
   parity vectors (Pearson r = 1.0), 8/8 isolated TempDir CVE-reintroduction catches,
-  Palomar 7/7 verification (5 kernels + #trusted_closure + QED_LEAF), and 0.4315% Tier-1
-  Dual-TCB (26 / 6,026 LOC).
+  Palomar 7/7 verification (5 kernels + #trusted_closure + QED_LEAF), and 0.4290% Tier-1
+  Dual-TCB (26 / 6,061 LOC).
 keywords:
   - formal-verification
   - lean4

@@ -80,9 +80,9 @@
   },
   "dual_tcb": {
     "tier1_spec_loc": 26,
-    "project_owned_loc": 6026,
-    "full_repo_loc": 6026,
-    "tier1_owned_pct": 0.4315,
+    "project_owned_loc": 6061,
+    "full_repo_loc": 6061,
+    "tier1_owned_pct": 0.429,
     "ok": true,
     "disk_receipt_parity": true
   },

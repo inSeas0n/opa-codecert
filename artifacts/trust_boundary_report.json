@@ -7,33 +7,33 @@
   "tier1_gate_pass": true,
   "files_scanned": 51,
   "tier1_spec_loc": 26,
-  "project_owned_loc": 6026,
-  "full_repo_loc": 6026,
+  "project_owned_loc": 6061,
+  "full_repo_loc": 6061,
   "strata_4_project_owned": {
     "tier1_spec_loc": 26,
     "tier2_model_loc": 231,
     "disjoint_proof_lean_loc": 1233,
     "verified_lean_loc": 1464,
-    "safe_host_loc": 4536,
+    "safe_host_loc": 4571,
     "safe_host_go_loc": 1092,
-    "safe_host_python_loc": 3444,
-    "project_owned_total_loc": 6026,
-    "tier1_owned_pct": 0.4315,
+    "safe_host_python_loc": 3479,
+    "project_owned_total_loc": 6061,
+    "tier1_owned_pct": 0.429,
     "partition_sum_exact": true
   },
   "strata_5_full_repo": {
-    "project_owned_total_loc": 6026,
+    "project_owned_total_loc": 6061,
     "stratum_5_vendored_canon_loc": 0,
     "stratum_5_vendored_canon_raw_lines": 0,
-    "full_repo_total_loc": 6026,
-    "tier1_full_pct_informational": 0.4315
+    "full_repo_total_loc": 6061,
+    "tier1_full_pct_informational": 0.429
   },
   "rc_bridge_components": {
     "lean_owned_plus_vendor_loc": 1490,
     "go_safe_host_loc": 1092,
-    "python_total_loc": 3444,
-    "python_docstring_lines": 75,
-    "python_code_excluding_docstrings": 3369
+    "python_total_loc": 3479,
+    "python_docstring_lines": 76,
+    "python_code_excluding_docstrings": 3403
   },
   "theorems": {
     "project_owned_public": 66,
@@ -468,9 +468,9 @@
     "scripts/verify_opa_laws.py": {
       "lang": "python",
       "stratum": "stratum_4_safe_host",
-      "loc": 475,
-      "docstring_lines": 23,
-      "raw_lines": 543,
+      "loc": 495,
+      "docstring_lines": 24,
+      "raw_lines": 567,
       "violations": []
     },
     "tests/test_diffo_golden_parity.py": {
@@ -484,9 +484,9 @@
     "tests/test_opa.py": {
       "lang": "python",
       "stratum": "stratum_4_safe_host",
-      "loc": 224,
+      "loc": 239,
       "docstring_lines": 1,
-      "raw_lines": 269,
+      "raw_lines": 288,
       "violations": []
     }
   }

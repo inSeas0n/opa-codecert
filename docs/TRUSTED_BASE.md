@@ -2,15 +2,15 @@
 
 ## Anti-Goodhart Dual-TCB Partition
 
-`OpaCodeCert` enforces the strict Anti-Goodhart Dual-TCB budget (`<= 5.0%` Tier-1 specification LOC over the 4-strata project-owned denominator, excluding any vendored libraries) via [scripts/trust_audit.py](../scripts/trust_audit.py) and locks the frozen report at [artifacts/trust_boundary_report.json](../artifacts/trust_boundary_report.json). Because `OpaCodeCert` is `100%` standalone Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0` external Lake dependencies, `0` vendored canon), the 4-strata project-owned total equals the 5-strata full-repo total (`6,026 LOC`).
+`OpaCodeCert` enforces the strict Anti-Goodhart Dual-TCB budget (`<= 5.0%` Tier-1 specification LOC over the 4-strata project-owned denominator, excluding any vendored libraries) via [scripts/trust_audit.py](../scripts/trust_audit.py) and locks the frozen report at [artifacts/trust_boundary_report.json](../artifacts/trust_boundary_report.json). Because `OpaCodeCert` is `100%` standalone Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0` external Lake dependencies, `0` vendored canon), the 4-strata project-owned total equals the 5-strata full-repo total (`6,061 LOC`).
 
 | Stratum | Scope | Files | Stripped LOC | Share (Owned) | Trust Posture |
 |---|---|---:|---:|---:|---|
-| **Stratum 1** | Tier-1 Normative Spec (`lean/OpaCodeCert/Spec/SecuritySpec.lean`) | 1 | `26` | **`0.4315%`** | Human-audited (`<= 5.0%` gate: **PASS**) |
-| **Stratum 2** | Tier-2 Executable Models (`EvaluatorSpec`, `CompilerSpec`, `PolicyApiSpec`) | 3 | `231` | `3.8334%` | Kernel-checked Lean 4.37.0 + `160/160` Go parity |
-| **Stratum 3** | Disjoint Proofs, BugInjection, Challenge, VerifyAxioms, Emitter | 33 | `1,233` | `20.4613%` | Kernel-checked (`66 []` public theorems, `0` axioms) |
-| **Stratum 4** | Safe Host (`harness/*.go`: `1,092` + `scripts/*.py` & `tests/*.py`: `3,444`) | 14 | `4,536` | `75.2738%` | `0` Go `unsafe`/`C`/`linkname`; `0` Python `eval`/`exec`/`ctypes` |
-| **Owned Total** | **4-Strata Project-Owned Partition** | **51** | **`6,026`** | **`100.0000%`** | `partition_sum_exact = true` |
+| **Stratum 1** | Tier-1 Normative Spec (`lean/OpaCodeCert/Spec/SecuritySpec.lean`) | 1 | `26` | **`0.4290%`** | Human-audited (`<= 5.0%` gate: **PASS**) |
+| **Stratum 2** | Tier-2 Executable Models (`EvaluatorSpec`, `CompilerSpec`, `PolicyApiSpec`) | 3 | `231` | `3.8113%` | Kernel-checked Lean 4.37.0 + `160/160` Go parity |
+| **Stratum 3** | Disjoint Proofs, BugInjection, Challenge, VerifyAxioms, Emitter | 33 | `1,233` | `20.3432%` | Kernel-checked (`66 []` public theorems, `0` axioms) |
+| **Stratum 4** | Safe Host (`harness/*.go`: `1,092` + `scripts/*.py` & `tests/*.py`: `3,479`) | 14 | `4,571` | `75.4166%` | `0` Go `unsafe`/`C`/`linkname`; `0` Python `eval`/`exec`/`ctypes` |
+| **Owned Total** | **4-Strata Project-Owned Partition** | **51** | **`6,061`** | **`100.0000%`** | `partition_sum_exact = true` |
 | **Stratum 5** | Vendored Canon (`lean/Vendor/`, standalone `0` deps) | 0 | `0` | `0.0000%` | Excluded from Tier-1 denominator (`anti_goodhart_vendor_excluded`) |
 
 ### Tier-2 Per-Module LOC Breakdown
@@ -23,11 +23,11 @@
 
 ## Exact Zero-Residual `rc trust-audit boundary` Reconciliation
 
-`rc trust-audit boundary . --exclude-dir third_party --exclude-dir neg` audits Lean (`37` files) and Python code excluding AST docstrings (`12` files), while `scripts/trust_audit.py` additionally counts the Pure-Go verification harness (`2` files, `1,092` comment-stripped LOC) and non-blank Python docstring lines (`75` LOC):
+`rc trust-audit boundary . --exclude-dir third_party --exclude-dir neg` audits Lean (`37` files) and Python code excluding AST docstrings (`12` files), while `scripts/trust_audit.py` additionally counts the Pure-Go verification harness (`2` files, `1,092` comment-stripped LOC) and non-blank Python docstring lines (`76` LOC):
 
 - **Lean LOC delta:** `1,490` (`scripts/trust_audit.py`: `26 + 231 + 1,233`) vs. `1,490` (`rc trust-audit boundary`: `machine_verified_loc`) -> **`0`-LOC delta**.
-- **Python code LOC delta:** `3,369` (`scripts/trust_audit.py`: `3,444 - 75`) vs. `3,369` (`rc trust-audit boundary`: `safe_host_loc`) -> **`0`-LOC delta**.
-- **Full-repo bridge equation:** `4,859 (rc total_loc) + 75 (Python docstrings) + 1,092 (Pure-Go harness) = 6,026 LOC` (**`0` residual**).
+- **Python code LOC delta:** `3,403` (`scripts/trust_audit.py`: `3,479 - 76`) vs. `3,403` (`rc trust-audit boundary`: `safe_host_loc`) -> **`0`-LOC delta**.
+- **Full-repo bridge equation:** `4,893 (rc total_loc) + 76 (Python docstrings) + 1,092 (Pure-Go harness) = 6,061 LOC` (**`0` residual**).
 - **`rc` verdict:** `PASS_BOUNDARY_WITHIN_BUDGET` (`beta_audit = 0.0%`, `sorry_count = 0`, `boundary_loc = 0`, `boundary_count = 0`).
 
 ## Palomar Kernel #6 & Kernel #7 Trust Posture

@@ -43,7 +43,7 @@
   <rect x="460" y="258" width="404" height="114" rx="14" fill="#1C2333" stroke="#30363D" stroke-width="1.2"/>
   <text x="480" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#9AA0A6">ANTI-GOODHART DUAL-TCB &amp; Z3</text>
   <text x="480" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#F28B82">0.43% Tier-1 Owned</text>
-  <text x="480" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">26 / 6,026 LOC · Z3 10/10 UNSAT (48/48 ablation)</text>
+  <text x="480" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">26 / 6,061 LOC · Z3 10/10 UNSAT (48/48 ablation)</text>
 
   <text x="36" y="396" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) · MIT License · No OPA/CNCF/Google affiliation</text>
 </svg>

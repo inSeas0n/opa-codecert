@@ -396,6 +396,31 @@ ALL_LAWS: list[Callable[[], LawSpec]] = [
 ]
 
 
+CANONICAL_RECEIPT_KEYS = (
+    "schema_version",
+    "z3_version",
+    "cuda_visible_devices",
+    "ast_implies_count",
+    "total_laws",
+    "proved_unsat_count",
+    "anti_vacuity_sat_count",
+    "ablation_total_guards",
+    "ablation_flipped_sat",
+    "ablation_rate",
+    "ok",
+    "laws",
+)
+
+
+def canonical_receipt_sha256(receipt: dict[str, Any], *, z3_version: str | None = None) -> str:
+    """Compute canonical SHA-256 over semantic Z3 receipt fields with optional solver-version normalization."""
+    body = {k: receipt[k] for k in CANONICAL_RECEIPT_KEYS}
+    if z3_version is not None:
+        body["z3_version"] = z3_version
+    canonical_bytes = json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canonical_bytes).hexdigest()
+
+
 def verify_all_laws() -> dict[str, Any]:
     """Run all 10 Z3 laws with anti-vacuity SAT + 100% single-guard drop ablation."""
     ast_check = _check_zero_ast_implies(Path(__file__).resolve())
@@ -484,8 +509,7 @@ def verify_all_laws() -> dict[str, Any]:
         "ok": all_ok,
         "laws": law_results,
     }
-    canonical_bytes = json.dumps(canonical_body, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    receipt_sha256 = hashlib.sha256(canonical_bytes).hexdigest()
+    receipt_sha256 = canonical_receipt_sha256(canonical_body)
     return {
         **canonical_body,
         "receipt_sha256": receipt_sha256,
